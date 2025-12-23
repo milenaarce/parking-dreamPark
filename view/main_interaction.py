@@ -19,7 +19,7 @@ from controller.seGarer import executer_se_garer
 from controller.reprendreVoiture import executer_reprise_voiture
 from controller.Administrateur import Administrateur
 
-# --- FONCTIONS DE VÉRIFICATION (INPUT VALIDATION) ---
+
 
 def input_string(message, erreur="Ce champ ne peut pas être vide."):
     """Vérifie que la chaîne n'est pas vide ou composée uniquement d'espaces."""
@@ -32,7 +32,7 @@ def input_string(message, erreur="Ce champ ne peut pas être vide."):
 def input_float(message):
     """Vérifie que la saisie est un nombre positif."""
     while True:
-        saisie = input(message).replace(',', '.') # Gère les virgules
+        saisie = input(message).replace(',', '.') # Gèrer virgules
         try:
             valeur = float(saisie)
             if valeur > 0:
@@ -50,7 +50,7 @@ def input_choix(message, options_valides):
         print(f"[ERREUR] Saisissez l'une des options suivantes : {options_valides}")
 
 
-# --- LOGIQUE PRINCIPALE ---
+
 
 def afficher_menu():
     print("\n" + "="*45)
@@ -63,14 +63,14 @@ def afficher_menu():
     print("="*45)
 
 def main():
-    # 1. Initialisation du Modèle (Parking Singleton)
+    
     le_parking = Parking()
     if not le_parking.places:
         le_parking.places.append(Place(1, "A", 5.0, 2.0, estLibre=True))
         le_parking.places.append(Place(2, "A", 4.0, 1.8, estLibre=True))
         le_parking.places.append(Place(10, "B", 6.0, 2.5, estLibre=True))
 
-    # 2. Initialisation des Accès (Matériel simulant les entrées/sorties)
+    
     acces_entree = Acces(Camera(), Borne_ticket(), Panneau_affichage(), Teleporteur(), Teleporteur())
     acces_entree.monParking = le_parking
     
@@ -87,7 +87,7 @@ def main():
             nom = input_string("Nom du client : ")
             immat = input_string("Immatriculation (ex: AA-123-BB) : ")
             
-            # Vérifier si la voiture est déjà enregistrée comme étant à l'intérieur
+           
             deja_la = any(c.maVoiture.immatriculation == immat and c.maVoiture.estDansParking for c in clients_dans_systeme if c.maVoiture)
             if deja_la:
                 print(f"[ALERTE] Le véhicule {immat} est déjà répertorié dans le parking.")
